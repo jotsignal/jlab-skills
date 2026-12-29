@@ -1,0 +1,7 @@
+[mcp_servers.jlab_gtm]
+url = "https://api.jlabgtm.com/api/v1/mcp"
+bearer_token_env_var = "JGTM_API_KEY"
+
+[mcp_servers.jlab_answer]
+url = "https://jlabanswer.com/api/v1/mcp"
+bearer_token_env_var = "JLAB_ANSWER_API_KEY"

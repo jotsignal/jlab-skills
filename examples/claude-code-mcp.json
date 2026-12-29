@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "jlab-gtm": {
+      "type": "http",
+      "url": "https://api.jlabgtm.com/api/v1/mcp",
+      "headers": {
+        "Authorization": "Bearer ${JGTM_API_KEY}"
+      }
+    },
+    "jlab-answer": {
+      "type": "http",
+      "url": "https://jlabanswer.com/api/v1/mcp",
+      "headers": {
+        "Authorization": "Bearer ${JLAB_ANSWER_API_KEY}"
+      }
+    }
+  }
+}
