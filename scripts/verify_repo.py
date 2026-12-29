@@ -29,7 +29,9 @@ REQUIRED_FILES = [
     "LICENSE",
     "README.md",
     "skills/jlab-gtm/SKILL.md",
+    "skills/jlab-gtm/scripts/jlab_free.py",
     "skills/jlab-answer/SKILL.md",
+    "skills/jlab-answer/scripts/jlab_free.py",
     "scripts/jlab_free.py",
     "scripts/verify_repo.py",
     "examples/claude-code-mcp.json",
@@ -152,7 +154,13 @@ def check_unit_tests() -> list[str]:
     if parser.title != "Acme Store":
         errs.append(f"HTML parser polluted title with SVG title: {parser.title!r}")
 
-    # 3. CLI --help exits 0
+    # 3. Bundled skill scripts stay byte-identical to root scripts/jlab_free.py
+    root_script = (ROOT / "scripts/jlab_free.py").read_bytes()
+    for rel in ("skills/jlab-gtm/scripts/jlab_free.py", "skills/jlab-answer/scripts/jlab_free.py"):
+        if (ROOT / rel).read_bytes() != root_script:
+            errs.append(f"{rel} differs from scripts/jlab_free.py")
+
+    # 4. CLI --help exits 0
     proc = subprocess.run(
         [sys.executable, str(ROOT / "scripts/jlab_free.py"), "--help"],
         capture_output=True,
